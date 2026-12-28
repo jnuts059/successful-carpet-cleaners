@@ -1,684 +1,1963 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Carpet, sofa, rug and upholstery cleaning in Aberdeen and Aberdeenshire. Contact Successful Carpet Cleaners for a quote.">
-<title>Successful Carpet Cleaners | Aberdeen</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Professional carpet, sofa, rug and upholstery cleaning in Aberdeen and Aberdeenshire. Contact Successful Carpet Cleaners for a free quote.">
+  <title>Successful Carpet Cleaners | Aberdeen</title>
 
-<style>
-:root {
-  --navy: #102b46;
-  --blue: #087e8b;
-  --light: #f2f7f8;
-  --white: #fff;
-  --text: #263746;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  color: var(--text);
-  line-height: 1.65;
-}
-a { text-decoration: none; }
-.container { width: min(1120px, 90%); margin: auto; }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-header {
-  background: white;
-  padding: 17px 0;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 2px 15px #102b4610;
-}
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-.logo {
-  color: var(--navy);
-  font-size: 20px;
-  font-weight: 800;
-}
-.logo span { color: var(--blue); }
-nav { display: flex; gap: 20px; }
-nav a { color: var(--navy); font-size: 14px; font-weight: 600; }
-nav a:hover { color: var(--blue); }
+  <style>
+    :root {
+      --navy: #10243a;
+      --navy-light: #193650;
+      --teal: #11b6ae;
+      --teal-dark: #078e89;
+      --light: #f4f8fa;
+      --white: #ffffff;
+      --text: #273849;
+      --muted: #687987;
+      --border: #e2e9ee;
+      --shadow: 0 12px 35px rgba(16,36,58,.09);
+    }
 
-.button {
-  display: inline-block;
-  background: var(--blue);
-  color: white;
-  padding: 13px 22px;
-  border-radius: 6px;
-  font-weight: 700;
-  border: 0;
-  cursor: pointer;
-  font-size: 15px;
-}
-.button:hover { background: #066570; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-.hero {
-  min-height: 590px;
-  display: flex;
-  align-items: center;
-  color: white;
-  background:
-    linear-gradient(90deg, #102b46ed, #102b4670),
-    url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85") center/cover;
-}
-.hero-content { max-width: 700px; padding: 85px 0; }
-.eyebrow {
-  color: #76d6d5;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 13px;
-  font-weight: bold;
-}
-h1 { font-size: clamp(40px, 6vw, 66px); line-height: 1.1; margin: 15px 0; }
-.hero p { font-size: 18px; max-width: 580px; margin-bottom: 28px; }
+    html {
+      scroll-behaviour: smooth;
+      scroll-behavior: smooth;
+    }
 
-section { padding: 80px 0; }
-.section-title {
-  text-align: center;
-  max-width: 720px;
-  margin: 0 auto 42px;
-}
-.section-title h2 { color: var(--navy); font-size: 34px; margin: 0 0 10px; }
-.section-title p { color: #63727e; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.65;
+    }
 
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 45px;
-  align-items: center;
-}
-.about-image {
-  width: 100%;
-  height: 360px;
-  object-fit: cover;
-  border-radius: 12px;
-}
-h2, h3 { color: var(--navy); }
+    h1, h2, h3, h4 {
+      font-family: 'Manrope', sans-serif;
+      line-height: 1.2;
+      color: var(--navy);
+    }
 
-.services { background: var(--light); }
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-.service-card {
-  background: white;
-  padding: 26px;
-  border-radius: 10px;
-  box-shadow: 0 5px 20px #102b460b;
-  transition: transform .25s, box-shadow .25s;
-}
-.service-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px #102b4618;
-}
-.service-icon { font-size: 30px; }
-.service-card h3 { margin: 10px 0 7px; }
-.service-card p { margin: 0; color: #63727e; font-size: 15px; }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-/* Moving photo gallery */
-.gallery-section { background: white; }
-.gallery-wrap { position: relative; }
-.gallery-track {
-  display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  padding: 5px 2px 18px;
-}
-.gallery-track::-webkit-scrollbar { display: none; }
-.gallery-card {
-  flex: 0 0 calc(33.333% - 14px);
-  min-width: 260px;
-  background: white;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 5px 22px #102b4612;
-  scroll-snap-align: start;
-}
-.gallery-card img {
-  width: 100%;
-  height: 230px;
-  object-fit: cover;
-  display: block;
-  transition: transform .4s;
-}
-.gallery-card:hover img { transform: scale(1.04); }
-.gallery-info { padding: 18px; }
-.gallery-info h3 { margin: 0 0 5px; }
-.gallery-info p { margin: 0; color: #63727e; font-size: 14px; }
-.example-label {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 5px 9px;
-  background: #e8f4f5;
-  color: #087e8b;
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: bold;
-  text-transform: uppercase;
-}
-.gallery-controls {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 20px;
-}
-.gallery-controls button {
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--navy);
-  color: white;
-  font-size: 21px;
-  cursor: pointer;
-}
-.gallery-controls button:hover { background: var(--blue); }
+    img {
+      display: block;
+      max-width: 100%;
+    }
 
-/* Before and after examples */
-.comparison-section { background: var(--light); }
-.comparison-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-}
-.comparison-card {
-  background: white;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 5px 20px #102b460b;
-}
-.comparison-images {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-.comparison-images div { position: relative; }
-.comparison-images img {
-  width: 100%;
-  height: 210px;
-  object-fit: cover;
-  display: block;
-}
-.comparison-images span {
-  position: absolute;
-  bottom: 10px;
-  left: 10px;
-  background: #102b46dd;
-  color: white;
-  padding: 5px 9px;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: bold;
-}
-.comparison-info { padding: 17px 20px; }
-.comparison-info h3 { margin: 0 0 5px; }
-.comparison-info p { margin: 0; color: #63727e; font-size: 14px; }
+    button, input, textarea, select {
+      font: inherit;
+    }
 
-/* Customer feedback */
-.reviews-section { text-align: center; }
-.review-placeholder {
-  max-width: 700px;
-  margin: auto;
-  padding: 35px;
-  border: 1px dashed #9dbbc0;
-  border-radius: 12px;
-  background: #f8fbfc;
-}
-.review-placeholder .review-icon { font-size: 36px; }
-.review-placeholder h3 { margin: 8px 0; }
-.review-placeholder p { color: #63727e; }
+    button {
+      cursor: pointer;
+    }
 
-.area {
-  background: var(--navy);
-  color: white;
-  text-align: center;
-}
-.area h2 { color: white; }
-.area p { max-width: 720px; margin: auto; }
+    .container {
+      width: min(1140px, 92%);
+      margin: auto;
+    }
 
-.contact-grid {
-  display: grid;
-  grid-template-columns: .9fr 1.1fr;
-  gap: 45px;
-  align-items: start;
-}
-.contact-details {
-  background: var(--light);
-  padding: 28px;
-  border-radius: 10px;
-}
-.contact-details a { color: var(--blue); font-weight: bold; }
-form { display: grid; gap: 14px; }
-input, textarea, select {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #d5dfe4;
-  border-radius: 6px;
-  font: inherit;
-}
-textarea { min-height: 120px; resize: vertical; }
+    .section {
+      padding: 85px 0;
+    }
 
-footer {
-  background: #0b2035;
-  color: #d7e1e8;
-  padding: 28px 0;
-  text-align: center;
-  font-size: 14px;
-}
-footer p { margin: 5px; }
+    .section-light {
+      background: var(--light);
+    }
 
-.whatsapp {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background: #1eaa62;
-  color: white;
-  padding: 14px 18px;
-  border-radius: 40px;
-  font-weight: bold;
-  box-shadow: 0 4px 15px #0003;
-  z-index: 200;
-}
+    .section-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 45px;
+    }
 
-@media(max-width: 800px) {
-  nav { display: none; }
-  .about-grid, .contact-grid { grid-template-columns: 1fr; }
-  .service-grid { grid-template-columns: repeat(2, 1fr); }
-  .gallery-card { flex-basis: 75%; }
-}
-@media(max-width: 520px) {
-  .service-grid, .comparison-grid { grid-template-columns: 1fr; }
-  .gallery-card { flex-basis: 88%; }
-  .hero { min-height: 520px; }
-  section { padding: 60px 0; }
-  .section-title h2 { font-size: 29px; }
-  .logo { font-size: 17px; }
-}
-</style>
+    .eyebrow {
+      color: var(--teal-dark);
+      font-size: .78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 14px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 7px;
+      padding: 14px 23px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-dark {
+      background: var(--navy);
+      color: white;
+    }
+
+    .btn-dark:hover {
+      background: var(--navy-light);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,.7);
+      color: white;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: var(--navy);
+    }
+
+    /* TOP BAR */
+
+    .topbar {
+      background: var(--navy);
+      color: white;
+      font-size: .86rem;
+      padding: 9px 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .topbar a:hover {
+      color: var(--teal);
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      background: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 15px rgba(0,0,0,.05);
+    }
+
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .logo-mark {
+      width: 43px;
+      height: 43px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: var(--teal);
+      color: white;
+      font-size: 1.35rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      list-style: none;
+      font-size: .92rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--teal-dark);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      font-size: 1.8rem;
+      color: var(--navy);
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 610px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(9,27,45,.94), rgba(9,27,45,.68), rgba(9,27,45,.25)),
+        url("images/cleaner-carpet.jpg") center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      padding: 100px 0;
+    }
+
+    .hero .eyebrow {
+      color: #6ce5df;
+    }
+
+    .hero h1 {
+      color: white;
+      font-size: clamp(2.7rem, 6vw, 4.8rem);
+      margin-bottom: 22px;
+      letter-spacing: -2px;
+    }
+
+    .hero p {
+      color: #e1eaf0;
+      max-width: 600px;
+      font-size: 1.12rem;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .hero-note {
+      margin-top: 25px;
+      color: #d7e3eb;
+      font-size: .9rem;
+    }
+
+    /* TRUST STRIP */
+
+    .trust-strip {
+      background: var(--navy);
+      color: white;
+      padding: 23px 0;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+
+    .trust-item {
+      font-weight: 700;
+      font-size: .96rem;
+    }
+
+    .trust-item span {
+      display: block;
+      color: #8fe6e1;
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .about-image {
+      height: 430px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-content h2 {
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      margin-bottom: 20px;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      margin-bottom: 17px;
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 22px 0 28px;
+    }
+
+    .check-list li {
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      color: var(--teal-dark);
+      font-weight: 900;
+      margin-right: 10px;
+    }
+
+    /* SERVICES */
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 29px;
+      transition: .25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: var(--teal);
+    }
+
+    .service-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: #e7f8f7;
+      color: var(--teal-dark);
+      font-size: 1.7rem;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    /* GALLERY */
+
+    .gallery-shell {
+      position: relative;
+    }
+
+    .gallery-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 5px 2px 18px;
+    }
+
+    .gallery-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .gallery-card {
+      flex: 0 0 calc(33.333% - 12px);
+      min-width: 250px;
+      background: white;
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    .gallery-caption {
+      padding: 17px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .gallery-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .round-btn {
+      width: 43px;
+      height: 43px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--navy);
+      font-size: 1.2rem;
+    }
+
+    .round-btn:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+
+    /* BEFORE AND AFTER */
+
+    .before-after-track {
+      display: flex;
+      gap: 22px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 5px 2px 20px;
+    }
+
+    .before-after-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .comparison-card {
+      flex: 0 0 calc(50% - 11px);
+      min-width: 290px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .comparison-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .comparison-images figure {
+      position: relative;
+    }
+
+    .comparison-images img {
+      width: 100%;
+      height: 245px;
+      object-fit: cover;
+    }
+
+    .comparison-images figcaption {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(16,36,58,.88);
+      color: white;
+      padding: 5px 11px;
+      border-radius: 4px;
+      font-size: .76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .comparison-caption {
+      padding: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .disclaimer {
+      color: var(--muted);
+      font-size: .83rem;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    /* SERVICE AREA */
+
+    .area-section {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+    }
+
+    .area-section h2 {
+      color: white;
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      margin-bottom: 18px;
+    }
+
+    .area-section p {
+      color: #d7e3eb;
+      max-width: 720px;
+      margin: 0 auto 25px;
+    }
+
+    .area-tags {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .area-tags span {
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 30px;
+      padding: 8px 16px;
+      color: white;
+      font-size: .9rem;
+    }
+
+    /* REVIEWS */
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .review-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 6px 20px rgba(0,0,0,.04);
+    }
+
+    .stars {
+      color: #f0a928;
+      letter-spacing: 3px;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .review-card p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      overflow-wrap: anywhere;
+    }
+
+    .review-card strong {
+      color: var(--navy);
+    }
+
+    .empty-reviews {
+      text-align: center;
+      color: var(--muted);
+      padding: 25px;
+      background: white;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      grid-column: 1 / -1;
+    }
+
+    /* FORMS */
+
+    .forms-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .form-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .form-card > p {
+      color: var(--muted);
+      margin-bottom: 22px;
+      font-size: .93rem;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: .88rem;
+      margin-bottom: 7px;
+      color: var(--navy);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 12px 13px;
+      outline: none;
+      background: white;
+      color: var(--text);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(17,182,174,.12);
+    }
+
+    .form-group textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .form-card .btn {
+      width: 100%;
+    }
+
+    .form-message {
+      margin-top: 14px;
+      font-size: .9rem;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .success {
+      color: #087c4b;
+    }
+
+    .error {
+      color: #bd3434;
+    }
+
+    /* CONTACT */
+
+    .contact-band {
+      background: #e7f8f7;
+      padding: 48px 0;
+    }
+
+    .contact-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .contact-inner h2 {
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      margin-bottom: 7px;
+    }
+
+    .contact-inner p {
+      color: var(--muted);
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #0b1b2c;
+      color: white;
+      padding: 55px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 35px;
+      margin-bottom: 40px;
+    }
+
+    footer h3, footer h4 {
+      color: white;
+      margin-bottom: 16px;
+    }
+
+    footer p, footer a {
+      color: #c2d0db;
+      font-size: .92rem;
+    }
+
+    footer a:hover {
+      color: var(--teal);
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 9px;
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding-top: 20px;
+      text-align: center;
+      color: #aab9c5;
+      font-size: .82rem;
+    }
+
+    /* ADMIN */
+
+    #adminPanel {
+      display: none;
+      min-height: 100vh;
+      background: var(--light);
+      padding: 40px 0;
+    }
+
+    .admin-card {
+      max-width: 850px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .admin-review {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 18px;
+      margin-top: 15px;
+    }
+
+    .admin-review p {
+      margin: 8px 0;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .admin-actions button {
+      border: 0;
+      border-radius: 6px;
+      padding: 9px 15px;
+      color: white;
+      font-weight: 700;
+    }
+
+    .approve-btn {
+      background: #12834d;
+    }
+
+    .reject-btn {
+      background: #b83b3b;
+    }
+
+    .logout-btn {
+      background: var(--navy);
+      color: white;
+      border: 0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin-top: 15px;
+    }
+
+    .admin-hidden {
+      display: none;
+    }
+
+    /* WHATSAPP FLOATING BUTTON */
+
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 900;
+      width: 57px;
+      height: 57px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #20c56a;
+      color: white;
+      font-size: 1.7rem;
+      box-shadow: 0 5px 20px rgba(0,0,0,.2);
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.06);
+    }
+
+    @media (max-width: 850px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 20px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 17px;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image {
+        height: 340px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .section {
+        padding: 62px 0;
+      }
+
+      .topbar-inner {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .hero {
+        min-height: 570px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .trust-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+      }
+
+      .services-grid,
+      .reviews-grid,
+      .forms-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-card {
+        flex-basis: 82%;
+      }
+
+      .comparison-card {
+        flex-basis: 90%;
+      }
+
+      .comparison-images img {
+        height: 190px;
+      }
+
+      .contact-inner {
+        align-items: flex-start;
+      }
+
+      .form-card {
+        padding: 23px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <div class="container nav">
-    <a class="logo" href="#">SUCCESSFUL <span>CARPET CLEANERS</span></a>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#gallery">Our Gallery</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#contact">Contact</a>
+  <!-- MAIN WEBSITE -->
+
+  <div id="mainWebsite">
+
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span>Professional Cleaning Across Aberdeen & Aberdeenshire</span>
+        <span>
+          Call us:
+          <a href="tel:07727127502">07727 127502</a>
+        </span>
+      </div>
+    </div>
+
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <a href="#home" class="logo">
+          <span class="logo-mark">✦</span>
+          <span>Successful<br>Carpet Cleaners</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Our Work</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact" class="btn btn-primary">Get a Free Quote</a></li>
+        </ul>
+      </div>
     </nav>
-    <a class="button" href="#contact">Get a Quote</a>
-  </div>
-</header>
 
-<main>
+    <!-- HERO -->
 
-<section class="hero">
-  <div class="container hero-content">
-    <div class="eyebrow">Carpet & upholstery cleaning</div>
-    <h1>Bring your carpets back to life.</h1>
-    <p>
-      Give your home or workplace a fresher feel with carpet,
-      sofa and upholstery cleaning across Aberdeen and Aberdeenshire.
-    </p>
-    <a class="button" href="#contact">Request a Quote</a>
-  </div>
-</section>
+    <header class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">A fresher, cleaner home starts here</span>
+          <h1>Bring Your Carpets Back to Life.</h1>
+          <p>
+            Professional carpet, sofa and upholstery cleaning across
+            Aberdeen and Aberdeenshire. Give your home a fresher feel
+            with a cleaning service you can rely on.
+          </p>
 
-<section id="about">
-  <div class="container about-grid">
-    <div>
-      <div class="eyebrow" style="color:#087e8b">Welcome to Successful</div>
-      <h2>Cleaner carpets. Fresher spaces.</h2>
-      <p>
-        At Successful Carpet Cleaners, we help homes and businesses
-        enjoy cleaner, fresher carpets and furnishings.
-      </p>
-      <p>
-        Whether you need a refresh for your living room, help with
-        stubborn stains, or carpet cleaning before moving out,
-        get in touch to discuss your requirements.
-      </p>
-      <a class="button" href="#contact">Talk to Us</a>
-    </div>
-    <img class="about-image"
-      src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85"
-      alt="Bright and welcoming home interior">
-  </div>
-</section>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Get a Free Quote</a>
+            <a href="https://wa.me/447727127502" target="_blank" rel="noopener" class="btn btn-outline">
+              WhatsApp Us
+            </a>
+          </div>
 
-<section class="services" id="services">
-  <div class="container">
-    <div class="section-title">
-      <h2>Our Cleaning Services</h2>
-      <p>Cleaning solutions for your home, rental property or business.</p>
-    </div>
-    <div class="service-grid">
-      <article class="service-card">
-        <div class="service-icon">🏠</div>
-        <h3>Carpet Cleaning</h3>
-        <p>Refresh carpets and improve the look and feel of your rooms.</p>
-      </article>
-      <article class="service-card">
-        <div class="service-icon">🛋️</div>
-        <h3>Sofa & Upholstery</h3>
-        <p>Give sofas, chairs and upholstered furniture a fresh clean.</p>
-      </article>
-      <article class="service-card">
-        <div class="service-icon">🧶</div>
-        <h3>Rug Cleaning</h3>
-        <p>Cleaning care for rugs in different rooms and living spaces.</p>
-      </article>
-      <article class="service-card">
-        <div class="service-icon">🛏️</div>
-        <h3>Mattress Cleaning</h3>
-        <p>Freshen up your mattress and help maintain a cleaner bedroom.</p>
-      </article>
-      <article class="service-card">
-        <div class="service-icon">✨</div>
-        <h3>Stain & Odour Removal</h3>
-        <p>Target unwanted marks and smells with suitable cleaning treatment.</p>
-      </article>
-      <article class="service-card">
-        <div class="service-icon">🔑</div>
-        <h3>End-of-Tenancy Cleaning</h3>
-        <p>Carpet cleaning support when preparing a property for handover.</p>
-      </article>
-      <article class="service-card">
-        <div class="service-icon">🏢</div>
-        <h3>Commercial Cleaning</h3>
-        <p>Carpet cleaning for offices and other business premises.</p>
-      </article>
-    </div>
-  </div>
-</section>
+          <div class="hero-note">
+            Carpet Cleaning · Sofa Cleaning · Rugs · Mattresses
+          </div>
+        </div>
+      </div>
+    </header>
 
-<!-- MOVING PHOTO GALLERY -->
-<section class="gallery-section" id="gallery">
-  <div class="container">
-    <div class="section-title">
-      <div class="eyebrow" style="color:#087e8b">A closer look</div>
-      <h2>Cleaning Inspiration</h2>
-      <p>
-        Explore examples of carpet, sofa and upholstery cleaning.
-        These are demonstration photographs, not photographs of our own completed jobs.
-      </p>
-    </div>
+    <!-- TRUST STRIP -->
 
-    <div class="gallery-wrap">
-      <div class="gallery-track" id="galleryTrack">
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <span>✦</span>
+          Professional Cleaning
+        </div>
+        <div class="trust-item">
+          <span>⌂</span>
+          Homes & Businesses
+        </div>
+        <div class="trust-item">
+          <span>✓</span>
+          Free, No-Obligation Quotes
+        </div>
+      </div>
+    </section>
 
-        <article class="gallery-card">
-          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=85" alt="Carpet and living room interior example">
-          <div class="gallery-info">
+    <!-- ABOUT -->
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+
+        <div class="about-image">
+          <img src="images/cleaner-carpet.jpg" alt="Professional carpet cleaning">
+        </div>
+
+        <div class="about-content">
+          <span class="eyebrow">About Successful Carpet Cleaners</span>
+          <h2>A Cleaner Space. A Fresher Feeling.</h2>
+
+          <p>
+            At Successful Carpet Cleaners, we help homes and businesses
+            enjoy cleaner, fresher carpets and upholstery.
+          </p>
+
+          <p>
+            From everyday dirt and marks to stubborn stains and unpleasant
+            odours, we take care to give each cleaning job the attention
+            it deserves.
+          </p>
+
+          <ul class="check-list">
+            <li>Carpet and upholstery cleaning</li>
+            <li>Rugs and mattress cleaning</li>
+            <li>End-of-tenancy cleaning</li>
+            <li>Domestic and commercial services</li>
+            <li>Free quotes with no obligation</li>
+          </ul>
+
+          <a href="#contact" class="btn btn-primary">Talk to Our Team</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+
+    <section class="section section-light" id="services">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">What We Do</span>
+          <h2>Our Cleaning Services</h2>
+          <p>
+            Cleaning solutions for the surfaces and spaces that matter
+            most in your home or workplace.
+          </p>
+        </div>
+
+        <div class="services-grid">
+
+          <article class="service-card">
+            <div class="service-icon">▦</div>
             <h3>Carpet Cleaning</h3>
-            <p>An example of a fresh, welcoming living space.</p>
-            <span class="example-label">Demonstration image</span>
-          </div>
-        </article>
+            <p>
+              Refresh carpets by tackling built-up dirt, everyday marks
+              and unwanted odours.
+            </p>
+          </article>
 
-        <article class="gallery-card">
-          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=85" alt="Sofa in a modern living room">
-          <div class="gallery-info">
+          <article class="service-card">
+            <div class="service-icon">▰</div>
             <h3>Sofa & Upholstery</h3>
-            <p>Examples of upholstery and furniture in the home.</p>
-            <span class="example-label">Demonstration image</span>
-          </div>
-        </article>
+            <p>
+              Give sofas, chairs and upholstered furniture a deeper
+              clean and a fresher finish.
+            </p>
+          </article>
 
-        <article class="gallery-card">
-          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=85" alt="Modern home interior">
-          <div class="gallery-info">
-            <h3>Fresh Living Spaces</h3>
-            <p>Inspiration for a clean and comfortable home.</p>
-            <span class="example-label">Demonstration image</span>
-          </div>
-        </article>
+          <article class="service-card">
+            <div class="service-icon">⌂</div>
+            <h3>Rug Cleaning</h3>
+            <p>
+              Careful cleaning for rugs to help remove dirt and refresh
+              their appearance.
+            </p>
+          </article>
 
-        <article class="gallery-card">
-          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=85" alt="Comfortable living room">
-          <div class="gallery-info">
-            <h3>Home Interiors</h3>
-            <p>Ideas for keeping your living areas looking their best.</p>
-            <span class="example-label">Demonstration image</span>
+          <article class="service-card">
+            <div class="service-icon">▤</div>
+            <h3>Mattress Cleaning</h3>
+            <p>
+              Mattress cleaning to help tackle surface dirt and
+              everyday build-up.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">✧</div>
+            <h3>Stain & Odour Treatment</h3>
+            <p>
+              Targeted treatment for suitable stains and unwanted
+              smells, depending on the material.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">✓</div>
+            <h3>End-of-Tenancy Cleaning</h3>
+            <p>
+              Carpet cleaning support for tenants, landlords and
+              property managers.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CLEANING GALLERY -->
+
+    <section class="section" id="gallery">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Cleaning Gallery</span>
+          <h2>See the Cleaning Process</h2>
+          <p>
+            A closer look at carpet, sofa, rug and upholstery cleaning.
+          </p>
+        </div>
+
+        <div class="gallery-shell">
+          <div class="gallery-track" id="galleryTrack">
+
+            <article class="gallery-card">
+              <img src="images/cleaner-carpet.jpg" alt="Carpet cleaning">
+              <div class="gallery-caption">Carpet Cleaning</div>
+            </article>
+
+            <article class="gallery-card">
+              <img src="images/cleaner-sofa.jpg" alt="Sofa cleaning">
+              <div class="gallery-caption">Sofa & Upholstery</div>
+            </article>
+
+            <article class="gallery-card">
+              <img src="images/extraction-detail.jpg" alt="Carpet extraction cleaning">
+              <div class="gallery-caption">Deep Cleaning</div>
+            </article>
+
+            <article class="gallery-card">
+              <img src="images/spot-treatment.jpg" alt="Carpet stain treatment">
+              <div class="gallery-caption">Stain Treatment</div>
+            </article>
+
+            <article class="gallery-card">
+              <img src="images/mattress-cleaning.jpg" alt="Mattress cleaning">
+              <div class="gallery-caption">Mattress Cleaning</div>
+            </article>
+
+            <article class="gallery-card">
+              <img src="images/cleaner-rug.jpg" alt="Rug cleaning">
+              <div class="gallery-caption">Rug Cleaning</div>
+            </article>
+
           </div>
-        </article>
+
+          <div class="gallery-controls">
+            <button class="round-btn" id="galleryPrev" aria-label="Previous photos">←</button>
+            <button class="round-btn" id="galleryNext" aria-label="Next photos">→</button>
+          </div>
+        </div>
 
       </div>
+    </section>
 
-      <div class="gallery-controls">
-        <button type="button" id="galleryPrev" aria-label="Previous pictures">‹</button>
-        <button type="button" id="galleryNext" aria-label="Next pictures">›</button>
-      </div>
-    </div>
-  </div>
-</section>
+    <!-- BEFORE AND AFTER -->
 
-<!-- BEFORE AND AFTER EXAMPLES -->
-<section class="comparison-section">
-  <div class="container">
-    <div class="section-title">
-      <div class="eyebrow" style="color:#087e8b">See the possibilities</div>
-      <h2>Before & After Inspiration</h2>
-      <p>
-        Examples of the kind of visual difference a professional
-        cleaning service aims to achieve. These are illustrative images,
-        not a verified before-and-after result from our business.
-      </p>
-    </div>
+    <section class="section section-light" id="transformations">
+      <div class="container">
 
-    <div class="comparison-grid">
-      <article class="comparison-card">
-        <div class="comparison-images">
-          <div>
-            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80" alt="Living room interior example">
-            <span>Before example</span>
-          </div>
-          <div>
-            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80" alt="Fresh home interior example">
-            <span>After inspiration</span>
-          </div>
+        <div class="section-heading">
+          <span class="eyebrow">Before & After</span>
+          <h2>Cleaning Transformations</h2>
+          <p>
+            Explore examples of how professional cleaning can improve
+            the appearance of carpets, rooms and rugs.
+          </p>
         </div>
-        <div class="comparison-info">
-          <h3>Carpet & Living Spaces</h3>
-          <p>Illustrative interior photographs.</p>
+
+        <div class="before-after-track" id="beforeAfterTrack">
+
+          <article class="comparison-card">
+            <div class="comparison-images">
+              <figure>
+                <img src="images/carpet-before.jpg" alt="Carpet before cleaning example">
+                <figcaption>Before</figcaption>
+              </figure>
+              <figure>
+                <img src="images/carpet-after.jpg" alt="Carpet after cleaning example">
+                <figcaption>After</figcaption>
+              </figure>
+            </div>
+            <div class="comparison-caption">Carpet Cleaning Example</div>
+          </article>
+
+          <article class="comparison-card">
+            <div class="comparison-images">
+              <figure>
+                <img src="images/bedroom-before.jpg" alt="Bedroom carpet before cleaning example">
+                <figcaption>Before</figcaption>
+              </figure>
+              <figure>
+                <img src="images/bedroom-after.jpg" alt="Bedroom carpet after cleaning example">
+                <figcaption>After</figcaption>
+              </figure>
+            </div>
+            <div class="comparison-caption">Bedroom Carpet Example</div>
+          </article>
+
+          <article class="comparison-card">
+            <div class="comparison-images">
+              <figure>
+                <img src="images/stairs-before.jpg" alt="Stairs before cleaning example">
+                <figcaption>Before</figcaption>
+              </figure>
+              <figure>
+                <img src="images/stairs-after.jpg" alt="Stairs after cleaning example">
+                <figcaption>After</figcaption>
+              </figure>
+            </div>
+            <div class="comparison-caption">Staircase Cleaning Example</div>
+          </article>
+
+          <article class="comparison-card">
+            <div class="comparison-images">
+              <figure>
+                <img src="images/room-before.jpg" alt="Room carpet before cleaning example">
+                <figcaption>Before</figcaption>
+              </figure>
+              <figure>
+                <img src="images/room-after.jpg" alt="Room carpet after cleaning example">
+                <figcaption>After</figcaption>
+              </figure>
+            </div>
+            <div class="comparison-caption">Room Carpet Example</div>
+          </article>
+
+          <article class="comparison-card">
+            <div class="comparison-images">
+              <figure>
+                <img src="images/rug-before.jpg" alt="Rug before cleaning example">
+                <figcaption>Before</figcaption>
+              </figure>
+              <figure>
+                <img src="images/rug-after.jpg" alt="Rug after cleaning example">
+                <figcaption>After</figcaption>
+              </figure>
+            </div>
+            <div class="comparison-caption">Rug Cleaning Example</div>
+          </article>
+
         </div>
-      </article>
 
-      <article class="comparison-card">
-        <div class="comparison-images">
-          <div>
-            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80" alt="Sofa interior example">
-            <span>Before example</span>
-          </div>
-          <div>
-            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=80" alt="Living room inspiration">
-            <span>After inspiration</span>
-          </div>
+        <div class="gallery-controls">
+          <button class="round-btn" id="beforePrev" aria-label="Previous transformations">←</button>
+          <button class="round-btn" id="beforeNext" aria-label="Next transformations">→</button>
         </div>
-        <div class="comparison-info">
-          <h3>Upholstery & Furniture</h3>
-          <p>Illustrative interior photographs.</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
 
-<!-- CUSTOMER FEEDBACK -->
-<section class="reviews-section" id="reviews">
-  <div class="container">
-    <div class="section-title">
-      <div class="eyebrow" style="color:#087e8b">Customer experience</div>
-      <h2>Your Feedback Matters</h2>
-      <p>
-        We believe good service starts with listening to our customers.
-        Genuine customer reviews will be featured here as they become available.
-      </p>
-    </div>
-
-    <div class="review-placeholder">
-      <div class="review-icon">💬</div>
-      <h3>We'd love to hear from you</h3>
-      <p>
-        Have you used Successful Carpet Cleaners?
-        Your feedback helps us improve and helps other customers
-        learn more about our services.
-      </p>
-      <a class="button" href="https://wa.me/447727127502?text=Hello%20Successful%20Carpet%20Cleaners%2C%20I%20would%20like%20to%20leave%20feedback."
-         target="_blank" rel="noopener">Leave Feedback</a>
-    </div>
-  </div>
-</section>
-
-<section class="area" id="area">
-  <div class="container">
-    <h2>Serving Aberdeen & Aberdeenshire</h2>
-    <p>
-      We provide carpet and upholstery cleaning services in Aberdeen
-      and surrounding Aberdeenshire areas. Contact us to check
-      availability in your location.
-    </p>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="container">
-    <div class="section-title">
-      <h2>Get in Touch</h2>
-      <p>Tell us what needs cleaning and we'll be happy to discuss your requirements.</p>
-    </div>
-
-    <div class="contact-grid">
-      <div class="contact-details">
-        <h3>Contact Successful Carpet Cleaners</h3>
-        <p>Call us or send a WhatsApp message to discuss a quote.</p>
-        <p><strong>Telephone:</strong><br>
-          <a href="tel:07727127502">07727 127 502</a>
+        <p class="disclaimer">
+          These are example cleaning images. Actual results depend on the
+          carpet or fabric, its condition and the type of staining.
         </p>
-        <p><strong>WhatsApp:</strong><br>
-          <a href="https://wa.me/447727127502" target="_blank" rel="noopener">Message us on WhatsApp</a>
-        </p>
-        <p><strong>Service area:</strong><br>Aberdeen and Aberdeenshire</p>
+
       </div>
+    </section>
 
-      <form id="quoteForm">
-        <input id="name" type="text" placeholder="Your name" required>
-        <input id="phone" type="tel" placeholder="Your phone number" required>
-        <select id="service" required>
-          <option value="">Choose a service</option>
-          <option>Carpet cleaning</option>
-          <option>Sofa and upholstery cleaning</option>
-          <option>Rug cleaning</option>
-          <option>Mattress cleaning</option>
-          <option>Stain and odour removal</option>
-          <option>End-of-tenancy cleaning</option>
-          <option>Commercial carpet cleaning</option>
-          <option>Other enquiry</option>
-        </select>
-        <textarea id="message" placeholder="Tell us a little about what you need"></textarea>
-        <button class="button" type="submit">Send Enquiry on WhatsApp</button>
-        <small>Your enquiry will open in WhatsApp for you to send.</small>
-      </form>
-    </div>
+    <!-- SERVICE AREA -->
+
+    <section class="section area-section">
+      <div class="container">
+        <span class="eyebrow">Where We Work</span>
+        <h2>Serving Aberdeen & Beyond</h2>
+        <p>
+          We provide carpet and upholstery cleaning across Aberdeen,
+          Aberdeenshire and surrounding areas. Contact us to check
+          availability in your location.
+        </p>
+
+        <div class="area-tags">
+          <span>Aberdeen</span>
+          <span>Aberdeenshire</span>
+          <span>Dyce</span>
+          <span>Bridge of Don</span>
+          <span>Ellon</span>
+          <span>Inverurie</span>
+          <span>Westhill</span>
+          <span>Surrounding Areas</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS -->
+
+    <section class="section" id="reviews">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Customer Feedback</span>
+          <h2>What Our Customers Say</h2>
+          <p>
+            Read customer reviews and share your own experience with
+            Successful Carpet Cleaners.
+          </p>
+        </div>
+
+        <div class="reviews-grid" id="reviewsList">
+          <div class="empty-reviews">Loading customer reviews...</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT AND REVIEW FORMS -->
+
+    <section class="section section-light" id="contact">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Get in Touch</span>
+          <h2>Let's Get Your Space Fresh Again</h2>
+          <p>
+            Request a free quote or leave feedback about your experience.
+          </p>
+        </div>
+
+        <div class="forms-grid">
+
+          <!-- QUOTE FORM -->
+
+          <div class="form-card">
+            <h3>Request a Free Quote</h3>
+            <p>
+              Tell us what needs cleaning and we'll help you with your enquiry.
+            </p>
+
+            <form id="quoteForm">
+              <div class="form-group">
+                <label for="quoteName">Your Name</label>
+                <input id="quoteName" type="text" required placeholder="Enter your name">
+              </div>
+
+              <div class="form-group">
+                <label for="quotePhone">Phone Number</label>
+                <input id="quotePhone" type="tel" required placeholder="Your contact number">
+              </div>
+
+              <div class="form-group">
+                <label for="quoteService">Service Required</label>
+                <select id="quoteService" required>
+                  <option value="">Choose a service</option>
+                  <option>Carpet Cleaning</option>
+                  <option>Sofa & Upholstery Cleaning</option>
+                  <option>Rug Cleaning</option>
+                  <option>Mattress Cleaning</option>
+                  <option>Stain & Odour Treatment</option>
+                  <option>End-of-Tenancy Cleaning</option>
+                  <option>Commercial Cleaning</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="quoteLocation">Your Location</label>
+                <input id="quoteLocation" type="text" required placeholder="Town or postcode">
+              </div>
+
+              <div class="form-group">
+                <label for="quoteDetails">More Details</label>
+                <textarea id="quoteDetails" placeholder="Tell us about the cleaning required"></textarea>
+              </div>
+
+              <button class="btn btn-primary" type="submit">
+                Send Enquiry on WhatsApp
+              </button>
+
+              <div class="form-message" id="quoteMessage"></div>
+            </form>
+          </div>
+
+          <!-- REVIEW FORM -->
+
+          <div class="form-card">
+            <h3>Leave a Review</h3>
+            <p>
+              Have you used our services? We'd appreciate your feedback.
+              Reviews are checked before appearing publicly.
+            </p>
+
+            <form id="reviewForm">
+              <div class="form-group">
+                <label for="reviewName">Your Name</label>
+                <input id="reviewName" type="text" required maxlength="80" placeholder="Enter your name">
+              </div>
+
+              <div class="form-group">
+                <label for="reviewRating">Your Rating</label>
+                <select id="reviewRating" required>
+                  <option value="">Select a rating</option>
+                  <option value="5">★★★★★ - Excellent</option>
+                  <option value="4">★★★★ - Very Good</option>
+                  <option value="3">★★★ - Good</option>
+                  <option value="2">★★ - Fair</option>
+                  <option value="1">★ - Poor</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="reviewText">Your Review</label>
+                <textarea id="reviewText" required maxlength="1500" placeholder="Tell us about your experience"></textarea>
+              </div>
+
+              <button class="btn btn-dark" type="submit">
+                Submit Your Review
+              </button>
+
+              <div class="form-message" id="reviewMessage"></div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT BAND -->
+
+    <section class="contact-band">
+      <div class="container contact-inner">
+        <div>
+          <h2>Ready for a Fresher Home?</h2>
+          <p>Get in touch today for a free, no-obligation quote.</p>
+        </div>
+
+        <div class="hero-actions">
+          <a href="tel:07727127502" class="btn btn-dark">Call 07727 127502</a>
+          <a href="https://wa.me/447727127502" target="_blank" rel="noopener" class="btn btn-primary">WhatsApp Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+      <div class="container">
+
+        <div class="footer-grid">
+
+          <div>
+            <h3>Successful Carpet Cleaners</h3>
+            <p>
+              Professional carpet, upholstery and rug cleaning
+              across Aberdeen, Aberdeenshire and surrounding areas.
+            </p>
+          </div>
+
+          <div>
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#services">Our Services</a></li>
+              <li><a href="#gallery">Our Work</a></li>
+              <li><a href="#reviews">Customer Reviews</a></li>
+              <li><a href="#contact">Get a Quote</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Contact Us</h4>
+            <ul class="footer-links">
+              <li><a href="tel:07727127502">07727 127502</a></li>
+              <li><a href="https://wa.me/447727127502">WhatsApp</a></li>
+              <li><a href="mailto:jnuts059@gmail.com">jnuts059@gmail.com</a></li>
+              <li>Aberdeen, Scotland</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="copyright">
+          © <span id="year"></span> Successful Carpet Cleaners. All rights reserved.
+        </div>
+
+      </div>
+    </footer>
+
   </div>
-</section>
 
-</main>
+  <!-- ADMIN PAGE -->
 
-<footer>
-  <p><strong>Successful Carpet Cleaners</strong></p>
-  <p>Carpet & upholstery cleaning in Aberdeen and Aberdeenshire.</p>
-  <p>Telephone: 07727 127 502</p>
-  <p>© <span id="year"></span> Successful Carpet Cleaners. All rights reserved.</p>
-</footer>
+  <section id="adminPanel">
+    <div class="container">
+      <div class="admin-card">
 
-<a class="whatsapp" href="https://wa.me/447727127502" target="_blank" rel="noopener">
-  WhatsApp Us
-</a>
+        <h2>Review Administration</h2>
+        <p style="color:#687987;margin:10px 0 25px;">
+          Sign in to manage customer reviews.
+        </p>
 
-<script>
-document.getElementById("year").textContent = new Date().getFullYear();
+        <div id="adminLogin">
+          <form id="adminLoginForm">
+            <div class="form-group">
+              <label for="adminEmail">Email Address</label>
+              <input id="adminEmail" type="email" required value="jnuts059@gmail.com">
+            </div>
 
-// Moving gallery controls
-const gallery = document.getElementById("galleryTrack");
-const nextButton = document.getElementById("galleryNext");
-const prevButton = document.getElementById("galleryPrev");
+            <div class="form-group">
+              <label for="adminPassword">Password</label>
+              <input id="adminPassword" type="password" required placeholder="Enter your password">
+            </div>
 
-function moveGallery(direction) {
-  const card = gallery.querySelector(".gallery-card");
-  if (!card) return;
-  const gap = 20;
-  gallery.scrollBy({
-    left: direction * (card.getBoundingClientRect().width + gap),
-    behavior: "smooth"
-  });
-}
+            <button class="btn btn-primary" type="submit">Sign In</button>
+            <div class="form-message" id="adminLoginMessage"></div>
+          </form>
+        </div>
 
-nextButton.addEventListener("click", () => moveGallery(1));
-prevButton.addEventListener("click", () => moveGallery(-1));
+        <div id="adminDashboard" class="admin-hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;">
+            <h3>Customer Reviews</h3>
+            <button class="btn btn-dark" id="refreshReviews" type="button">Refresh</button>
+          </div>
 
-// Automatically move the gallery every 4 seconds.
-// Pause automatic movement when the visitor hovers over it or focuses it.
-let galleryTimer = setInterval(() => {
-  if (gallery.matches(":hover") || gallery.contains(document.activeElement)) return;
+          <div id="adminReviews"></div>
 
-  const atEnd = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 10;
-  if (atEnd) {
-    gallery.scrollTo({ left: 0, behavior: "smooth" });
-  } else {
-    moveGallery(1);
-  }
-}, 4000);
+          <button class="logout-btn" id="adminLogout" type="button">Sign Out</button>
+        </div>
 
-gallery.addEventListener("mouseenter", () => clearInterval(galleryTimer));
-gallery.addEventListener("mouseleave", () => {
-  clearInterval(galleryTimer);
-  galleryTimer = setInterval(() => {
-    const atEnd = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 10;
-    if (atEnd) gallery.scrollTo({ left: 0, behavior: "smooth" });
-    else moveGallery(1);
-  }, 4000);
-});
+        <p style="margin-top:25px;">
+          <a href="#home" style="color:#078e89;font-weight:700;">← Return to website</a>
+        </p>
 
-// WhatsApp quotation form
-document.getElementById("quoteForm").addEventListener("submit", function(event) {
-  event.preventDefault();
+      </div>
+    </div>
+  </section>
 
-  const name = document.getElementById("name").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const service = document.getElementById("service").value;
-  const message = document.getElementById("message").value.trim();
+  <!-- FLOATING WHATSAPP -->
 
-  const enquiry =
-    "Hello Successful Carpet Cleaners, I would like to request a quote.\n\n" +
-    "Name: " + name + "\n" +
-    "Phone: " + phone + "\n" +
-    "Service: " + service + "\n" +
-    "Details: " + message;
+  <a class="whatsapp-float"
+     href="https://wa.me/447727127502"
+     target="_blank"
+     rel="noopener"
+     aria-label="Chat with us on WhatsApp">☏</a>
 
-  window.open(
-    "https://wa.me/447727127502?text=" + encodeURIComponent(enquiry),
-    "_blank"
-  );
-});
-</script>
+  <!-- SUPABASE AND WEBSITE JAVASCRIPT -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    /* SUPABASE CONNECTION */
+
+    const SUPABASE_URL = "https://hfgzbmwnwlngisotnynh.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_yQWYNAUWimy22IUC9xLCUg_fFW6xsA7";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    /* GENERAL WEBSITE */
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+      });
+    });
+
+    /* AUTOMATIC GALLERY SLIDER */
+
+    function setupSlider(trackId, previousId, nextId, interval) {
+      const track = document.getElementById(trackId);
+      const previous = document.getElementById(previousId);
+      const next = document.getElementById(nextId);
+
+      if (!track || !previous || !next) return;
+
+      function move(direction) {
+        const card = track.querySelector(":scope > *");
+        if (!card) return;
+
+        const distance = card.getBoundingClientRect().width + 18;
+
+        if (direction === "next") {
+          const atEnd =
+            track.scrollLeft + track.clientWidth >= track.scrollWidth - 5;
+
+          if (atEnd) {
+            track.scrollTo({ left: 0, behaviour: "smooth" });
+          } else {
+            track.scrollBy({ left: distance, behavior: "smooth" });
+          }
+        } else {
+          if (track.scrollLeft <= 5) {
+            track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
+          } else {
+            track.scrollBy({ left: -distance, behavior: "smooth" });
+          }
+        }
+      }
+
+      previous.addEventListener("click", () => move("previous"));
+      next.addEventListener("click", () => move("next"));
+
+      let timer = setInterval(() => move("next"), interval);
+
+      track.addEventListener("mouseenter", () => clearInterval(timer));
+      track.addEventListener("mouseleave", () => {
+        clearInterval(timer);
+        timer = setInterval(() => move("next"), interval);
+      });
+
+      track.addEventListener("touchstart", () => clearInterval(timer), { passive: true });
+      track.addEventListener("touchend", () => {
+        clearInterval(timer);
+        timer = setInterval(() => move("next"), interval);
+      }, { passive: true });
+    }
+
+    setupSlider("galleryTrack", "galleryPrev", "galleryNext", 3500);
+    setupSlider("beforeAfterTrack", "beforePrev", "beforeNext", 4500);
+
+    /* WHATSAPP QUOTE FORM */
+
+    document.getElementById("quoteForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("quoteName").value.trim();
+      const phone = document.getElementById("quotePhone").value.trim();
+      const service = document.getElementById("quoteService").value;
+      const location = document.getElementById("quoteLocation").value.trim();
+      const details = document.getElementById("quoteDetails").value.trim();
+
+      const message =
+        "Hello Successful Carpet Cleaners,%0A%0A" +
+        "I would like to request a quote.%0A%0A" +
+        "Name: " + encodeURIComponent(name) + "%0A" +
+        "Phone: " + encodeURIComponent(phone) + "%0A" +
+        "Service: " + encodeURIComponent(service) + "%0A" +
+        "Location: " + encodeURIComponent(location) + "%0A" +
+        "Details: " + encodeURIComponent(details);
+
+      const whatsappUrl = "https://wa.me/447727127502?text=" + message;
+
+      window.open(whatsappUrl, "_blank", "noopener");
+      document.getElementById("quoteMessage").textContent =
+        "Your WhatsApp enquiry is ready to send.";
+      document.getElementById("quoteMessage").className = "form-message success";
+    });
+
+    /* CUSTOMER REVIEWS */
+
+    async function loadPublicReviews() {
+      const reviewsList = document.getElementById("reviewsList");
+
+      const { data, error } = await supabaseClient
+        .from("reviews")
+        .select("customer_name, rating, review, created_at")
+        .eq("status", "approved")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        reviewsList.innerHTML =
+          '<div class="empty-reviews">Reviews are temporarily unavailable. Please try again later.</div>';
+        console.error("Review loading error:", error);
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        reviewsList.innerHTML =
+          '<div class="empty-reviews">No customer reviews have been published yet. Be the first to share your experience.</div>';
+        return;
+      }
+
+      reviewsList.innerHTML = "";
+
+      data.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "review-card";
+
+        const stars = document.createElement("div");
+        stars.className = "stars";
+        stars.textContent = "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
+
+        const reviewText = document.createElement("p");
+        reviewText.textContent = item.review;
+
+        const customer = document.createElement("strong");
+        customer.textContent = item.customer_name;
+
+        card.append(stars, reviewText, customer);
+        reviewsList.appendChild(card);
+      });
+    }
+
+    /* SUBMIT CUSTOMER REVIEW */
+
+    document.getElementById("reviewForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const messageBox = document.getElementById("reviewMessage");
+      const submitButton = this.querySelector("button[type='submit']");
+
+      const customerName = document.getElementById("reviewName").value.trim();
+      const rating = Number(document.getElementById("reviewRating").value);
+      const review = document.getElementById("reviewText").value.trim();
+
+      if (!customerName || !rating || !review) {
+        messageBox.textContent = "Please complete all fields.";
+        messageBox.className = "form-message error";
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting...";
+
+      const { error } = await supabaseClient
+        .from("reviews")
+        .insert([{
+          customer_name: customerName,
+          rating: rating,
+          review: review,
+          status: "pending"
+        }]);
+
+      submitButton.disabled = false;
+      submitButton.textContent = "Submit Your Review";
+
+      if (error) {
+        console.error("Review submission error:", error);
+        messageBox.textContent =
+          "Sorry, we couldn't submit your review. Please try again.";
+        messageBox.className = "form-message error";
+        return;
+      }
+
+      this.reset();
+      messageBox.textContent =
+        "Thank you! Your review has been submitted and will appear after approval.";
+      messageBox.className = "form-message success";
+    });
+
+    /* ADMIN PAGE DISPLAY */
+
+    function updateAdminPage() {
+      const isAdminPage = window.location.hash === "#admin";
+
+      document.getElementById("mainWebsite").style.display =
+        isAdminPage ? "none" : "block";
+
+      document.getElementById("adminPanel").style.display =
+        isAdminPage ? "block" : "none";
+
+      document.querySelector(".whatsapp-float").style.display =
+        isAdminPage ? "none" : "grid";
+
+      if (isAdminPage) {
+        checkAdminSession();
+      }
+    }
+
+    window.addEventListener("hashchange", updateAdminPage);
+
+    /* ADMIN SESSION */
+
+    async function checkAdminSession() {
+      const { data } = await supabaseClient.auth.getSession();
+
+      if (data.session && data.session.user.email === "jnuts059@gmail.com") {
+        showAdminDashboard();
+        loadAdminReviews();
+      } else {
+        document.getElementById("adminLogin").style.display = "block";
+        document.getElementById("adminDashboard").classList.add("admin-hidden");
+      }
+    }
+
+    function showAdminDashboard() {
+      document.getElementById("adminLogin").style.display = "none";
+      document.getElementById("adminDashboard").classList.remove("admin-hidden");
+    }
+
+    /* ADMIN LOGIN */
+
+    document.getElementById("adminLoginForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      const message = document.getElementById("adminLoginMessage");
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        message.textContent = "Login failed. Please check your email and password.";
+        message.className = "form-message error";
+        return;
+      }
+
+      if (data.user.email !== "jnuts059@gmail.com") {
+        await supabaseClient.auth.signOut();
+        message.textContent = "This account is not authorised to manage reviews.";
+        message.className = "form-message error";
+        return;
+      }
+
+      message.textContent = "";
+      showAdminDashboard();
+      loadAdminReviews();
+    });
+
+    /* LOAD REVIEWS FOR ADMIN */
+
+    async function loadAdminReviews() {
+      const container = document.getElementById("adminReviews");
+      container.innerHTML = "<p>Loading reviews...</p>";
+
+      const { data: sessionData } = await supabaseClient.auth.getSession();
+
+      if (!sessionData.session ||
+          sessionData.session.user.email !== "jnuts059@gmail.com") {
+        container.textContent = "Please sign in with the authorised admin account.";
+        return;
+      }
+
+      const { data, error } = await supabaseClient
+        .from("reviews")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        container.textContent = "Unable to load reviews. Please check your permissions.";
+        console.error("Admin review loading error:", error);
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        container.innerHTML = "<p>No reviews have been submitted yet.</p>";
+        return;
+      }
+
+      container.innerHTML = "";
+
+      data.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "admin-review";
+
+        const heading = document.createElement("strong");
+        heading.textContent = item.customer_name + " — " +
+          "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
+
+        const reviewText = document.createElement("p");
+        reviewText.textContent = item.review;
+
+        const status = document.createElement("small");
+        status.textContent = "Status: " + item.status.toUpperCase();
+        status.style.fontWeight = "800";
+
+        card.append(heading, reviewText, status);
+
+        if (item.status !== "approved") {
+          const approveButton = document.createElement("button");
+          approveButton.className = "approve-btn";
+          approveButton.textContent = "Approve";
+          approveButton.addEventListener("click", () => updateReviewStatus(item.id, "approved"));
+
+          const rejectButton = document.createElement("button");
+          rejectButton.className = "reject-btn";
+          rejectButton.textContent = "Reject";
+          rejectButton.addEventListener("click", () => updateReviewStatus(item.id, "rejected"));
+
+          const actions = document.createElement("div");
+          actions.className = "admin-actions";
+          actions.append(approveButton, rejectButton);
+          card.appendChild(actions);
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    /* APPROVE OR REJECT A REVIEW */
+
+    async function updateReviewStatus(reviewId, newStatus) {
+      const { data: sessionData } = await supabaseClient.auth.getSession();
+
+      if (!sessionData.session ||
+          sessionData.session.user.email !== "jnuts059@gmail.com") {
+        alert("Please sign in with the authorised admin account.");
+        return;
+      }
+
+      const { error } = await supabaseClient
+        .from("reviews")
+        .update({ status: newStatus })
+        .eq("id", reviewId);
+
+      if (error) {
+        alert("Unable to update this review. Please check your permissions.");
+        console.error("Review update error:", error);
+        return;
+      }
+
+      await loadAdminReviews();
+      await loadPublicReviews();
+    }
+
+    /* ADMIN REFRESH AND LOGOUT */
+
+    document.getElementById("refreshReviews").addEventListener("click", loadAdminReviews);
+
+    document.getElementById("adminLogout").addEventListener("click", async () => {
+      await supabaseClient.auth.signOut();
+      document.getElementById("adminDashboard").classList.add("admin-hidden");
+      document.getElementById("adminLogin").style.display = "block";
+      document.getElementById("adminPassword").value = "";
+    });
+
+    /* START WEBSITE */
+
+    loadPublicReviews();
+    updateAdminPage();
+
+  </script>
 
 </body>
 </html>
