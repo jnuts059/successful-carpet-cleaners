@@ -1548,6 +1548,10 @@
 
           <div id="adminReviews"></div>
 
+          <h3 style="margin-top:35px;">Quote Enquiries</h3>
+          <p style="color:#687987;margin:8px 0 15px;">New enquiries submitted through the website.</p>
+          <div id="adminEnquiries"></div>
+
           <button class="logout-btn" id="adminLogout" type="button">Sign Out</button>
         </div>
 
@@ -1653,10 +1657,14 @@
     setupSlider("galleryTrack", "galleryPrev", "galleryNext", 3500);
     setupSlider("beforeAfterTrack", "beforePrev", "beforeNext", 4500);
 
-    /* WHATSAPP QUOTE FORM */
+    /* SAVE QUOTE ENQUIRY, THEN OPEN WHATSAPP */
 
-    document.getElementById("quoteForm").addEventListener("submit", function(event) {
+    document.getElementById("quoteForm").addEventListener("submit", async function(event) {
       event.preventDefault();
+
+      const form = this;
+      const messageBox = document.getElementById("quoteMessage");
+      const submitButton = form.querySelector("button[type='submit']");
 
       const name = document.getElementById("quoteName").value.trim();
       const phone = document.getElementById("quotePhone").value.trim();
@@ -1664,21 +1672,86 @@
       const location = document.getElementById("quoteLocation").value.trim();
       const details = document.getElementById("quoteDetails").value.trim();
 
-      const message =
-        "Hello Successful Carpet Cleaners,%0A%0A" +
-        "I would like to request a quote.%0A%0A" +
-        "Name: " + encodeURIComponent(name) + "%0A" +
-        "Phone: " + encodeURIComponent(phone) + "%0A" +
-        "Service: " + encodeURIComponent(service) + "%0A" +
-        "Location: " + encodeURIComponent(location) + "%0A" +
-        "Details: " + encodeURIComponent(details);
+      if (!name || !phone || !service || !location) {
+        messageBox.textContent = "Please complete your name, phone number, service and location.";
+        messageBox.className = "form-message error";
+        return;
+      }
 
-      const whatsappUrl = "https://wa.me/447727127502?text=" + message;
+      const whatsappMessage = [
+        "Hello Successful Carpet Cleaners,",
+        "",
+        "I would like to request a quote.",
+        "",
+        "Name: " + name,
+        "Phone: " + phone,
+        "Service: " + service,
+        "Location: " + location,
+        "Details: " + (details || "Not provided")
+      ].join("\\n");
 
-      window.open(whatsappUrl, "_blank", "noopener");
-      document.getElementById("quoteMessage").textContent =
-        "Your WhatsApp enquiry is ready to send.";
-      document.getElementById("quoteMessage").className = "form-message success";
+      const whatsappUrl =
+        "https://wa.me/447727127502?text=" + encodeURIComponent(whatsappMessage);
+
+      // Open a blank tab immediately so the browser is less likely to block WhatsApp
+      // after the database request finishes.
+      const whatsappWindow = window.open("about:blank", "_blank");
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Saving Enquiry...";
+      messageBox.textContent = "Saving your enquiry...";
+      messageBox.className = "form-message";
+
+      try {
+        const { error } = await supabaseClient
+          .from("enquiries")
+          .insert([{
+            customer_name: name,
+            phone: phone,
+            service: service,
+            location: location,
+            details: details,
+            status: "new"
+          }]);
+
+        if (error) {
+          console.error("Quote enquiry submission error:", error);
+          if (whatsappWindow) whatsappWindow.close();
+
+          messageBox.textContent =
+            "We couldn't save your enquiry just now. Please contact us directly on 07727 127502 or WhatsApp.";
+          messageBox.className = "form-message error";
+          return;
+        }
+
+        form.reset();
+        messageBox.textContent =
+          "Your enquiry has been saved. WhatsApp is opening so you can also send us the details.";
+        messageBox.className = "form-message success";
+
+        if (whatsappWindow) {
+          whatsappWindow.location.href = whatsappUrl;
+        } else {
+          messageBox.textContent =
+            "Your enquiry has been saved. Your browser blocked the WhatsApp pop-up. Please WhatsApp us on 07727 127502.";
+          const fallbackLink = document.createElement("a");
+          fallbackLink.href = whatsappUrl;
+          fallbackLink.target = "_blank";
+          fallbackLink.rel = "noopener";
+          fallbackLink.textContent = " Open WhatsApp";
+          fallbackLink.style.marginLeft = "5px";
+          messageBox.appendChild(fallbackLink);
+        }
+      } catch (error) {
+        console.error("Unexpected quote enquiry error:", error);
+        if (whatsappWindow) whatsappWindow.close();
+        messageBox.textContent =
+          "Something went wrong while saving your enquiry. Please contact us directly on 07727 127502.";
+        messageBox.className = "form-message error";
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Send Enquiry on WhatsApp";
+      }
     });
 
     /* CUSTOMER REVIEWS */
@@ -1802,6 +1875,7 @@
       if (data.session && data.session.user.email === "jnuts059@gmail.com") {
         showAdminDashboard();
         loadAdminReviews();
+        loadAdminEnquiries();
       } else {
         document.getElementById("adminLogin").style.display = "block";
         document.getElementById("adminDashboard").classList.add("admin-hidden");
@@ -1843,6 +1917,7 @@
       message.textContent = "";
       showAdminDashboard();
       loadAdminReviews();
+      loadAdminEnquiries();
     });
 
     /* LOAD REVIEWS FOR ADMIN */
@@ -1915,6 +1990,72 @@
       });
     }
 
+    /* LOAD QUOTE ENQUIRIES FOR ADMIN */
+
+    async function loadAdminEnquiries() {
+      const container = document.getElementById("adminEnquiries");
+      if (!container) return;
+
+      container.innerHTML = "<p>Loading enquiries...</p>";
+
+      const { data: sessionData } = await supabaseClient.auth.getSession();
+
+      if (!sessionData.session ||
+          sessionData.session.user.email !== "jnuts059@gmail.com") {
+        container.textContent = "Please sign in with the authorised admin account.";
+        return;
+      }
+
+      const { data, error } = await supabaseClient
+        .from("enquiries")
+        .select("customer_name, phone, service, location, details, created_at")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        container.textContent = "Unable to load enquiries. Please check the Supabase setup.";
+        console.error("Admin enquiry loading error:", error);
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        container.innerHTML = "<p>No quote enquiries have been received yet.</p>";
+        return;
+      }
+
+      container.innerHTML = "";
+
+      data.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "admin-review";
+
+        const heading = document.createElement("strong");
+        heading.textContent = item.customer_name + " — " + item.service;
+
+        const phone = document.createElement("p");
+        phone.textContent = "Phone: " + item.phone;
+
+        const location = document.createElement("p");
+        location.textContent = "Location: " + item.location;
+
+        const details = document.createElement("p");
+        details.textContent = "Details: " + (item.details || "Not provided");
+
+        const date = document.createElement("small");
+        date.textContent = "Received: " + new Date(item.created_at).toLocaleString();
+
+        const callLink = document.createElement("a");
+        callLink.href = "tel:" + item.phone.replace(/[^+0-9]/g, "");
+        callLink.textContent = "Call customer";
+        callLink.style.display = "inline-block";
+        callLink.style.marginTop = "10px";
+        callLink.style.color = "#078e89";
+        callLink.style.fontWeight = "700";
+
+        card.append(heading, phone, location, details, date, document.createElement("br"), callLink);
+        container.appendChild(card);
+      });
+    }
+
     /* APPROVE OR REJECT A REVIEW */
 
     async function updateReviewStatus(reviewId, newStatus) {
@@ -1943,7 +2084,10 @@
 
     /* ADMIN REFRESH AND LOGOUT */
 
-    document.getElementById("refreshReviews").addEventListener("click", loadAdminReviews);
+    document.getElementById("refreshReviews").addEventListener("click", () => {
+      loadAdminReviews();
+      loadAdminEnquiries();
+    });
 
     document.getElementById("adminLogout").addEventListener("click", async () => {
       await supabaseClient.auth.signOut();
