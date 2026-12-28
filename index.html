@@ -2,168 +2,315 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Professional carpet, sofa, rug and upholstery cleaning in Aberdeen and Aberdeenshire. Contact Successful Carpet Cleaners for a quote.">
-  <title>Successful Carpet Cleaners | Aberdeen</title>
-  <style>
-    :root {
-      --navy: #102b46;
-      --blue: #087e8b;
-      --light: #f2f7f8;
-      --white: #fff;
-      --text: #263746;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--text);
-      line-height: 1.6;
-    }
-    a { text-decoration: none; }
-    .container { width: min(1100px, 90%); margin: auto; }
-    header {
-      background: var(--white);
-      padding: 18px 0;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      box-shadow: 0 2px 12px #102b4610;
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .logo { color: var(--navy); font-size: 21px; font-weight: 800; }
-    .logo span { color: var(--blue); }
-    nav { display: flex; gap: 22px; align-items: center; }
-    nav a { color: var(--navy); font-weight: 600; font-size: 14px; }
-    .button {
-      display: inline-block;
-      background: var(--blue);
-      color: white;
-      padding: 13px 22px;
-      border-radius: 6px;
-      font-weight: 700;
-      border: 0;
-      cursor: pointer;
-    }
-    .button:hover { background: #066570; }
-    .hero {
-      color: white;
-      background: linear-gradient(90deg, #102b46ee, #102b4680),
-        url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85") center/cover;
-      padding: 115px 0;
-    }
-    .hero-content { max-width: 690px; }
-    .eyebrow {
-      color: #8de0df;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-size: 13px;
-      font-weight: bold;
-    }
-    h1 { font-size: clamp(38px, 6vw, 62px); line-height: 1.1; margin: 15px 0; }
-    .hero p { font-size: 18px; max-width: 580px; }
-    section { padding: 75px 0; }
-    .section-title { text-align: center; max-width: 700px; margin: 0 auto 40px; }
-    .section-title h2 { color: var(--navy); font-size: 34px; margin: 0 0 10px; }
-    .section-title p { color: #63727e; }
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 45px;
-      align-items: center;
-    }
-    .about-image {
-      width: 100%;
-      min-height: 330px;
-      object-fit: cover;
-      border-radius: 12px;
-    }
-    h2, h3 { color: var(--navy); }
-    .services { background: var(--light); }
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    .service-card {
-      background: white;
-      padding: 26px;
-      border-radius: 10px;
-      box-shadow: 0 5px 20px #102b460b;
-    }
-    .service-icon { font-size: 30px; }
-    .service-card h3 { margin-bottom: 8px; }
-    .service-card p { margin: 0; color: #63727e; font-size: 15px; }
-    .area {
-      background: var(--navy);
-      color: white;
-      text-align: center;
-    }
-    .area h2 { color: white; }
-    .area p { max-width: 720px; margin: auto; }
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 45px;
-      align-items: start;
-    }
-    .contact-details {
-      background: var(--light);
-      padding: 28px;
-      border-radius: 10px;
-    }
-    .contact-details a { color: var(--blue); font-weight: bold; }
-    form {
-      display: grid;
-      gap: 14px;
-    }
-    input, textarea, select {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #d5dfe4;
-      border-radius: 6px;
-      font: inherit;
-    }
-    textarea { min-height: 120px; resize: vertical; }
-    footer {
-      background: #0b2035;
-      color: #d7e1e8;
-      padding: 25px 0;
-      text-align: center;
-      font-size: 14px;
-    }
-    footer p { margin: 5px; }
-    .whatsapp {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #1eaa62;
-      color: white;
-      padding: 14px 18px;
-      border-radius: 40px;
-      font-weight: bold;
-      box-shadow: 0 4px 15px #0003;
-      z-index: 20;
-    }
-    @media (max-width: 760px) {
-      nav { display: none; }
-      .hero { padding: 85px 0; }
-      .about-grid, .contact-grid { grid-template-columns: 1fr; }
-      .service-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 480px) {
-      .service-grid { grid-template-columns: 1fr; }
-      .logo { font-size: 18px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Carpet, sofa, rug and upholstery cleaning in Aberdeen and Aberdeenshire. Contact Successful Carpet Cleaners for a quote.">
+<title>Successful Carpet Cleaners | Aberdeen</title>
+
+<style>
+:root {
+  --navy: #102b46;
+  --blue: #087e8b;
+  --light: #f2f7f8;
+  --white: #fff;
+  --text: #263746;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  line-height: 1.65;
+}
+a { text-decoration: none; }
+.container { width: min(1120px, 90%); margin: auto; }
+
+header {
+  background: white;
+  padding: 17px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 15px #102b4610;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.logo {
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 800;
+}
+.logo span { color: var(--blue); }
+nav { display: flex; gap: 20px; }
+nav a { color: var(--navy); font-size: 14px; font-weight: 600; }
+nav a:hover { color: var(--blue); }
+
+.button {
+  display: inline-block;
+  background: var(--blue);
+  color: white;
+  padding: 13px 22px;
+  border-radius: 6px;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  font-size: 15px;
+}
+.button:hover { background: #066570; }
+
+.hero {
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  color: white;
+  background:
+    linear-gradient(90deg, #102b46ed, #102b4670),
+    url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.hero-content { max-width: 700px; padding: 85px 0; }
+.eyebrow {
+  color: #76d6d5;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 13px;
+  font-weight: bold;
+}
+h1 { font-size: clamp(40px, 6vw, 66px); line-height: 1.1; margin: 15px 0; }
+.hero p { font-size: 18px; max-width: 580px; margin-bottom: 28px; }
+
+section { padding: 80px 0; }
+.section-title {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 42px;
+}
+.section-title h2 { color: var(--navy); font-size: 34px; margin: 0 0 10px; }
+.section-title p { color: #63727e; }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+.about-image {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+h2, h3 { color: var(--navy); }
+
+.services { background: var(--light); }
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.service-card {
+  background: white;
+  padding: 26px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px #102b460b;
+  transition: transform .25s, box-shadow .25s;
+}
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #102b4618;
+}
+.service-icon { font-size: 30px; }
+.service-card h3 { margin: 10px 0 7px; }
+.service-card p { margin: 0; color: #63727e; font-size: 15px; }
+
+/* Moving photo gallery */
+.gallery-section { background: white; }
+.gallery-wrap { position: relative; }
+.gallery-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 5px 2px 18px;
+}
+.gallery-track::-webkit-scrollbar { display: none; }
+.gallery-card {
+  flex: 0 0 calc(33.333% - 14px);
+  min-width: 260px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 22px #102b4612;
+  scroll-snap-align: start;
+}
+.gallery-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s;
+}
+.gallery-card:hover img { transform: scale(1.04); }
+.gallery-info { padding: 18px; }
+.gallery-info h3 { margin: 0 0 5px; }
+.gallery-info p { margin: 0; color: #63727e; font-size: 14px; }
+.example-label {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 5px 9px;
+  background: #e8f4f5;
+  color: #087e8b;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.gallery-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+.gallery-controls button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-size: 21px;
+  cursor: pointer;
+}
+.gallery-controls button:hover { background: var(--blue); }
+
+/* Before and after examples */
+.comparison-section { background: var(--light); }
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.comparison-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #102b460b;
+}
+.comparison-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.comparison-images div { position: relative; }
+.comparison-images img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+.comparison-images span {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: #102b46dd;
+  color: white;
+  padding: 5px 9px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.comparison-info { padding: 17px 20px; }
+.comparison-info h3 { margin: 0 0 5px; }
+.comparison-info p { margin: 0; color: #63727e; font-size: 14px; }
+
+/* Customer feedback */
+.reviews-section { text-align: center; }
+.review-placeholder {
+  max-width: 700px;
+  margin: auto;
+  padding: 35px;
+  border: 1px dashed #9dbbc0;
+  border-radius: 12px;
+  background: #f8fbfc;
+}
+.review-placeholder .review-icon { font-size: 36px; }
+.review-placeholder h3 { margin: 8px 0; }
+.review-placeholder p { color: #63727e; }
+
+.area {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+}
+.area h2 { color: white; }
+.area p { max-width: 720px; margin: auto; }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 45px;
+  align-items: start;
+}
+.contact-details {
+  background: var(--light);
+  padding: 28px;
+  border-radius: 10px;
+}
+.contact-details a { color: var(--blue); font-weight: bold; }
+form { display: grid; gap: 14px; }
+input, textarea, select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d5dfe4;
+  border-radius: 6px;
+  font: inherit;
+}
+textarea { min-height: 120px; resize: vertical; }
+
+footer {
+  background: #0b2035;
+  color: #d7e1e8;
+  padding: 28px 0;
+  text-align: center;
+  font-size: 14px;
+}
+footer p { margin: 5px; }
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #1eaa62;
+  color: white;
+  padding: 14px 18px;
+  border-radius: 40px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px #0003;
+  z-index: 200;
+}
+
+@media(max-width: 800px) {
+  nav { display: none; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .service-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-card { flex-basis: 75%; }
+}
+@media(max-width: 520px) {
+  .service-grid, .comparison-grid { grid-template-columns: 1fr; }
+  .gallery-card { flex-basis: 88%; }
+  .hero { min-height: 520px; }
+  section { padding: 60px 0; }
+  .section-title h2 { font-size: 29px; }
+  .logo { font-size: 17px; }
+}
+</style>
 </head>
+
 <body>
 
 <header>
@@ -172,7 +319,8 @@
     <nav>
       <a href="#about">About</a>
       <a href="#services">Services</a>
-      <a href="#area">Areas</a>
+      <a href="#gallery">Our Gallery</a>
+      <a href="#reviews">Reviews</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="button" href="#contact">Get a Quote</a>
@@ -180,139 +328,278 @@
 </header>
 
 <main>
-  <section class="hero">
-    <div class="container hero-content">
-      <div class="eyebrow">Carpet & upholstery cleaning</div>
-      <h1>Bring your carpets back to life.</h1>
+
+<section class="hero">
+  <div class="container hero-content">
+    <div class="eyebrow">Carpet & upholstery cleaning</div>
+    <h1>Bring your carpets back to life.</h1>
+    <p>
+      Give your home or workplace a fresher feel with carpet,
+      sofa and upholstery cleaning across Aberdeen and Aberdeenshire.
+    </p>
+    <a class="button" href="#contact">Request a Quote</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about-grid">
+    <div>
+      <div class="eyebrow" style="color:#087e8b">Welcome to Successful</div>
+      <h2>Cleaner carpets. Fresher spaces.</h2>
       <p>
-        Give your home or workplace a fresher feel with professional
-        carpet and upholstery cleaning across Aberdeen and Aberdeenshire.
+        At Successful Carpet Cleaners, we help homes and businesses
+        enjoy cleaner, fresher carpets and furnishings.
       </p>
-      <a class="button" href="#contact">Request a Free Quote</a>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="container about-grid">
-      <div>
-        <div class="eyebrow" style="color:#087e8b">Welcome to Successful</div>
-        <h2>Cleaner carpets. Fresher spaces.</h2>
-        <p>
-          At Successful Carpet Cleaners, we help homes and businesses
-          enjoy cleaner, fresher carpets and furnishings.
-        </p>
-        <p>
-          Whether you need a refresh for your living room, help with
-          stubborn stains, or cleaning before moving out, get in touch
-          to discuss what you need.
-        </p>
-        <a class="button" href="#contact">Talk to Us</a>
-      </div>
-      <img class="about-image"
-        src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85"
-        alt="Clean and welcoming home interior">
-    </div>
-  </section>
-
-  <section class="services" id="services">
-    <div class="container">
-      <div class="section-title">
-        <h2>Our Cleaning Services</h2>
-        <p>Cleaning solutions for your home, rental property or business.</p>
-      </div>
-      <div class="service-grid">
-        <article class="service-card">
-          <div class="service-icon">🏠</div>
-          <h3>Carpet Cleaning</h3>
-          <p>Refresh carpets and improve the look and feel of your rooms.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon">🛋️</div>
-          <h3>Sofa & Upholstery</h3>
-          <p>Give sofas, chairs and upholstered furniture a fresh clean.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon">🧶</div>
-          <h3>Rug Cleaning</h3>
-          <p>Cleaning care for rugs in different rooms and living spaces.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon">🛏️</div>
-          <h3>Mattress Cleaning</h3>
-          <p>Freshen up your mattress and help maintain a cleaner bedroom.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon">✨</div>
-          <h3>Stain & Odour Removal</h3>
-          <p>Target unwanted marks and smells with suitable cleaning treatment.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon">🔑</div>
-          <h3>End-of-Tenancy Cleaning</h3>
-          <p>Carpet cleaning support when preparing a property for handover.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon">🏢</div>
-          <h3>Commercial Cleaning</h3>
-          <p>Carpet cleaning for offices and other business premises.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="area" id="area">
-    <div class="container">
-      <h2>Serving Aberdeen & Aberdeenshire</h2>
       <p>
-        We provide carpet and upholstery cleaning services in Aberdeen
-        and surrounding Aberdeenshire areas. Contact us to check
-        availability in your location.
+        Whether you need a refresh for your living room, help with
+        stubborn stains, or carpet cleaning before moving out,
+        get in touch to discuss your requirements.
+      </p>
+      <a class="button" href="#contact">Talk to Us</a>
+    </div>
+    <img class="about-image"
+      src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85"
+      alt="Bright and welcoming home interior">
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our Cleaning Services</h2>
+      <p>Cleaning solutions for your home, rental property or business.</p>
+    </div>
+    <div class="service-grid">
+      <article class="service-card">
+        <div class="service-icon">🏠</div>
+        <h3>Carpet Cleaning</h3>
+        <p>Refresh carpets and improve the look and feel of your rooms.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-icon">🛋️</div>
+        <h3>Sofa & Upholstery</h3>
+        <p>Give sofas, chairs and upholstered furniture a fresh clean.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-icon">🧶</div>
+        <h3>Rug Cleaning</h3>
+        <p>Cleaning care for rugs in different rooms and living spaces.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-icon">🛏️</div>
+        <h3>Mattress Cleaning</h3>
+        <p>Freshen up your mattress and help maintain a cleaner bedroom.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-icon">✨</div>
+        <h3>Stain & Odour Removal</h3>
+        <p>Target unwanted marks and smells with suitable cleaning treatment.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-icon">🔑</div>
+        <h3>End-of-Tenancy Cleaning</h3>
+        <p>Carpet cleaning support when preparing a property for handover.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-icon">🏢</div>
+        <h3>Commercial Cleaning</h3>
+        <p>Carpet cleaning for offices and other business premises.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MOVING PHOTO GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <div class="section-title">
+      <div class="eyebrow" style="color:#087e8b">A closer look</div>
+      <h2>Cleaning Inspiration</h2>
+      <p>
+        Explore examples of carpet, sofa and upholstery cleaning.
+        These are demonstration photographs, not photographs of our own completed jobs.
       </p>
     </div>
-  </section>
 
-  <section id="contact">
-    <div class="container">
-      <div class="section-title">
-        <h2>Get in Touch</h2>
-        <p>Tell us what needs cleaning and we'll be happy to discuss your requirements.</p>
+    <div class="gallery-wrap">
+      <div class="gallery-track" id="galleryTrack">
+
+        <article class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=85" alt="Carpet and living room interior example">
+          <div class="gallery-info">
+            <h3>Carpet Cleaning</h3>
+            <p>An example of a fresh, welcoming living space.</p>
+            <span class="example-label">Demonstration image</span>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=85" alt="Sofa in a modern living room">
+          <div class="gallery-info">
+            <h3>Sofa & Upholstery</h3>
+            <p>Examples of upholstery and furniture in the home.</p>
+            <span class="example-label">Demonstration image</span>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=85" alt="Modern home interior">
+          <div class="gallery-info">
+            <h3>Fresh Living Spaces</h3>
+            <p>Inspiration for a clean and comfortable home.</p>
+            <span class="example-label">Demonstration image</span>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=85" alt="Comfortable living room">
+          <div class="gallery-info">
+            <h3>Home Interiors</h3>
+            <p>Ideas for keeping your living areas looking their best.</p>
+            <span class="example-label">Demonstration image</span>
+          </div>
+        </article>
+
       </div>
-      <div class="contact-grid">
-        <div class="contact-details">
-          <h3>Contact Successful Carpet Cleaners</h3>
-          <p>Call us or send a WhatsApp message to discuss a quote.</p>
-          <p><strong>Telephone:</strong><br>
-            <a href="tel:07727127502">07727 127 502</a>
-          </p>
-          <p><strong>WhatsApp:</strong><br>
-            <a href="https://wa.me/447727127502" target="_blank" rel="noopener">
-              Message us on WhatsApp
-            </a>
-          </p>
-          <p><strong>Service area:</strong><br>Aberdeen and Aberdeenshire</p>
+
+      <div class="gallery-controls">
+        <button type="button" id="galleryPrev" aria-label="Previous pictures">‹</button>
+        <button type="button" id="galleryNext" aria-label="Next pictures">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE AND AFTER EXAMPLES -->
+<section class="comparison-section">
+  <div class="container">
+    <div class="section-title">
+      <div class="eyebrow" style="color:#087e8b">See the possibilities</div>
+      <h2>Before & After Inspiration</h2>
+      <p>
+        Examples of the kind of visual difference a professional
+        cleaning service aims to achieve. These are illustrative images,
+        not a verified before-and-after result from our business.
+      </p>
+    </div>
+
+    <div class="comparison-grid">
+      <article class="comparison-card">
+        <div class="comparison-images">
+          <div>
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80" alt="Living room interior example">
+            <span>Before example</span>
+          </div>
+          <div>
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80" alt="Fresh home interior example">
+            <span>After inspiration</span>
+          </div>
         </div>
+        <div class="comparison-info">
+          <h3>Carpet & Living Spaces</h3>
+          <p>Illustrative interior photographs.</p>
+        </div>
+      </article>
 
-        <form id="quoteForm">
-          <input id="name" type="text" placeholder="Your name" required>
-          <input id="phone" type="tel" placeholder="Your phone number" required>
-          <select id="service" required>
-            <option value="">Choose a service</option>
-            <option>Carpet cleaning</option>
-            <option>Sofa and upholstery cleaning</option>
-            <option>Rug cleaning</option>
-            <option>Mattress cleaning</option>
-            <option>Stain and odour removal</option>
-            <option>End-of-tenancy cleaning</option>
-            <option>Commercial carpet cleaning</option>
-            <option>Other enquiry</option>
-          </select>
-          <textarea id="message" placeholder="Tell us a little about what you need"></textarea>
-          <button class="button" type="submit">Send Enquiry on WhatsApp</button>
-          <small>Your enquiry will open in WhatsApp for you to send.</small>
-        </form>
-      </div>
+      <article class="comparison-card">
+        <div class="comparison-images">
+          <div>
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80" alt="Sofa interior example">
+            <span>Before example</span>
+          </div>
+          <div>
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=80" alt="Living room inspiration">
+            <span>After inspiration</span>
+          </div>
+        </div>
+        <div class="comparison-info">
+          <h3>Upholstery & Furniture</h3>
+          <p>Illustrative interior photographs.</p>
+        </div>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- CUSTOMER FEEDBACK -->
+<section class="reviews-section" id="reviews">
+  <div class="container">
+    <div class="section-title">
+      <div class="eyebrow" style="color:#087e8b">Customer experience</div>
+      <h2>Your Feedback Matters</h2>
+      <p>
+        We believe good service starts with listening to our customers.
+        Genuine customer reviews will be featured here as they become available.
+      </p>
+    </div>
+
+    <div class="review-placeholder">
+      <div class="review-icon">💬</div>
+      <h3>We'd love to hear from you</h3>
+      <p>
+        Have you used Successful Carpet Cleaners?
+        Your feedback helps us improve and helps other customers
+        learn more about our services.
+      </p>
+      <a class="button" href="https://wa.me/447727127502?text=Hello%20Successful%20Carpet%20Cleaners%2C%20I%20would%20like%20to%20leave%20feedback."
+         target="_blank" rel="noopener">Leave Feedback</a>
+    </div>
+  </div>
+</section>
+
+<section class="area" id="area">
+  <div class="container">
+    <h2>Serving Aberdeen & Aberdeenshire</h2>
+    <p>
+      We provide carpet and upholstery cleaning services in Aberdeen
+      and surrounding Aberdeenshire areas. Contact us to check
+      availability in your location.
+    </p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-title">
+      <h2>Get in Touch</h2>
+      <p>Tell us what needs cleaning and we'll be happy to discuss your requirements.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-details">
+        <h3>Contact Successful Carpet Cleaners</h3>
+        <p>Call us or send a WhatsApp message to discuss a quote.</p>
+        <p><strong>Telephone:</strong><br>
+          <a href="tel:07727127502">07727 127 502</a>
+        </p>
+        <p><strong>WhatsApp:</strong><br>
+          <a href="https://wa.me/447727127502" target="_blank" rel="noopener">Message us on WhatsApp</a>
+        </p>
+        <p><strong>Service area:</strong><br>Aberdeen and Aberdeenshire</p>
+      </div>
+
+      <form id="quoteForm">
+        <input id="name" type="text" placeholder="Your name" required>
+        <input id="phone" type="tel" placeholder="Your phone number" required>
+        <select id="service" required>
+          <option value="">Choose a service</option>
+          <option>Carpet cleaning</option>
+          <option>Sofa and upholstery cleaning</option>
+          <option>Rug cleaning</option>
+          <option>Mattress cleaning</option>
+          <option>Stain and odour removal</option>
+          <option>End-of-tenancy cleaning</option>
+          <option>Commercial carpet cleaning</option>
+          <option>Other enquiry</option>
+        </select>
+        <textarea id="message" placeholder="Tell us a little about what you need"></textarea>
+        <button class="button" type="submit">Send Enquiry on WhatsApp</button>
+        <small>Your enquiry will open in WhatsApp for you to send.</small>
+      </form>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -327,28 +614,70 @@
 </a>
 
 <script>
-  document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
 
-  document.getElementById("quoteForm").addEventListener("submit", function(event) {
-    event.preventDefault();
+// Moving gallery controls
+const gallery = document.getElementById("galleryTrack");
+const nextButton = document.getElementById("galleryNext");
+const prevButton = document.getElementById("galleryPrev");
 
-    const name = document.getElementById("name").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    const service = document.getElementById("service").value;
-    const message = document.getElementById("message").value.trim();
-
-    const enquiry =
-      "Hello Successful Carpet Cleaners, I would like to request a quote.\n\n" +
-      "Name: " + name + "\n" +
-      "Phone: " + phone + "\n" +
-      "Service: " + service + "\n" +
-      "Details: " + message;
-
-    window.open(
-      "https://wa.me/447727127502?text=" + encodeURIComponent(enquiry),
-      "_blank"
-    );
+function moveGallery(direction) {
+  const card = gallery.querySelector(".gallery-card");
+  if (!card) return;
+  const gap = 20;
+  gallery.scrollBy({
+    left: direction * (card.getBoundingClientRect().width + gap),
+    behavior: "smooth"
   });
+}
+
+nextButton.addEventListener("click", () => moveGallery(1));
+prevButton.addEventListener("click", () => moveGallery(-1));
+
+// Automatically move the gallery every 4 seconds.
+// Pause automatic movement when the visitor hovers over it or focuses it.
+let galleryTimer = setInterval(() => {
+  if (gallery.matches(":hover") || gallery.contains(document.activeElement)) return;
+
+  const atEnd = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 10;
+  if (atEnd) {
+    gallery.scrollTo({ left: 0, behavior: "smooth" });
+  } else {
+    moveGallery(1);
+  }
+}, 4000);
+
+gallery.addEventListener("mouseenter", () => clearInterval(galleryTimer));
+gallery.addEventListener("mouseleave", () => {
+  clearInterval(galleryTimer);
+  galleryTimer = setInterval(() => {
+    const atEnd = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 10;
+    if (atEnd) gallery.scrollTo({ left: 0, behavior: "smooth" });
+    else moveGallery(1);
+  }, 4000);
+});
+
+// WhatsApp quotation form
+document.getElementById("quoteForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const service = document.getElementById("service").value;
+  const message = document.getElementById("message").value.trim();
+
+  const enquiry =
+    "Hello Successful Carpet Cleaners, I would like to request a quote.\n\n" +
+    "Name: " + name + "\n" +
+    "Phone: " + phone + "\n" +
+    "Service: " + service + "\n" +
+    "Details: " + message;
+
+  window.open(
+    "https://wa.me/447727127502?text=" + encodeURIComponent(enquiry),
+    "_blank"
+  );
+});
 </script>
 
 </body>
